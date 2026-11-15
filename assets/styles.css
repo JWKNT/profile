@@ -192,8 +192,7 @@ dialog button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.regional-notes h3,
-.privacy-grid h3 {
+.regional-notes h3 {
   margin: 0 0 9px;
   font-size: 1rem;
   font-weight: 700;
@@ -791,61 +790,6 @@ td {
   margin: 0;
 }
 
-.privacy-provenance {
-  margin: -8px 0 14px;
-  color: var(--muted);
-  font: var(--text-meta, .75rem)/1.45 var(--mono);
-}
-
-.privacy-provenance strong {
-  color: var(--muted-strong);
-  font-weight: 500;
-}
-
-.privacy-boundary {
-  max-width: 870px;
-  margin: 0 0 24px;
-  padding-left: 12px;
-  border-left: 2px solid var(--blue);
-  color: var(--muted-strong);
-  font-size: var(--text-ui, .875rem);
-}
-
-.privacy-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-
-.privacy-grid ul {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--muted-strong);
-  font-size: var(--text-ui, .875rem);
-}
-
-.privacy-grid li + li {
-  margin-top: 7px;
-}
-
-.privacy-grid p {
-  margin: 0;
-  color: var(--muted-strong);
-  font-size: var(--text-ui, .875rem);
-}
-
-.privacy-section details {
-  margin-top: 24px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: var(--text-ui, .875rem);
-}
-
-.privacy-section summary {
-  cursor: pointer;
-  color: var(--blue);
-}
-
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -934,8 +878,7 @@ td {
 }
 
 @media (max-width: 860px) {
-  .ancestry-layout,
-  .privacy-grid {
+  .ancestry-layout {
     grid-template-columns: 1fr;
   }
 

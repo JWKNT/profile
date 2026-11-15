@@ -21,7 +21,7 @@
   };
   const formatPercent = (value) => `${Number(value).toFixed(Number(value) % 1 ? 1 : 0)}%`;
 
-  const { meta, ancestry, lineage, reports, privacy } = data;
+  const { ancestry, lineage, reports } = data;
 
   const ancestryDisplayColors = Object.freeze({
     "European": "#5d6874",
@@ -67,9 +67,6 @@
     const lightContrast = 1.05 / (luminance + .05);
     return darkContrast >= lightContrast ? "#000000" : "#ffffff";
   };
-
-  $("#dataset-date").textContent = meta.captured;
-  $("#dataset-version").textContent = `Ancestry v${meta.ancestryVersion} · chip ${meta.genotypingChip}`;
 
   const compositionBar = $("#composition-bar");
   const compositionList = $("#composition-list");
@@ -520,13 +517,6 @@
   renderReports();
 
   window.JehlpUI?.enhance();
-
-  const fillList = (selector, rows) => {
-    const list = $(selector);
-    rows.forEach((row) => list.append(el("li", "", row)));
-  };
-  fillList("#included-list", privacy.included);
-  fillList("#removed-list", privacy.removed);
 
   if (location.hash) {
     const alignHashTarget = () => {

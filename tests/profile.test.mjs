@@ -114,7 +114,7 @@ test("family and relative records are not published", () => {
 });
 
 test("the interactive shell exposes every major captured section", () => {
-  for (const id of ["ancestry", "timeline", "chromosomes", "lineage", "reports", "privacy", "report-dialog"]) {
+  for (const id of ["ancestry", "timeline", "chromosomes", "lineage", "reports", "report-dialog"]) {
     assert.match(html, new RegExp(`id=["']${id}["']`));
   }
   assert.match(html, /painting-confidence/);
@@ -124,7 +124,6 @@ test("the interactive shell exposes every major captured section", () => {
   assert.match(html, /report-category-tabs/);
   assert.match(html, /report-groups/);
   assert.match(html, /site-divider site-divider--wide/);
-  assert.match(html, /class="sr-only focus-reveal" href="#privacy">Skip report list/);
   assert.match(html, /id="report-dialog" aria-labelledby="dialog-title"/);
   assert.match(html, /<option value="broad" selected>Broad overview<\/option>/);
 });
@@ -144,7 +143,7 @@ test("section names provide orientation without decorative numbering", () => {
   assert.doesNotMatch(html, /class="section-number"/);
   const sectionNav = html.match(/<nav class="section-index"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(sectionNav);
-  for (const id of ["ancestry", "timeline", "chromosomes", "lineage", "reports", "privacy"]) {
+  for (const id of ["ancestry", "timeline", "chromosomes", "lineage", "reports"]) {
     assert.match(sectionNav, new RegExp(`href="#${id}"`));
   }
 });
