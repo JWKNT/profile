@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261226-estimates">
+    <link rel="stylesheet" href="assets/styles.css?v=20261226-report">
     <script src="data/profile-data.js" defer></script>
     <script src="assets/app.js?v=20261226-estimates" defer></script>
   </head>
@@ -173,10 +173,14 @@
           <p class="dialog-result" id="dialog-result"></p>
           <span id="dialog-category"></span>
         </div>
-        <p id="dialog-description"></p>
-        <details class="dialog-notes" id="dialog-notes"></details>
-        <dl class="dialog-facts" id="dialog-facts"></dl>
-        <div class="dialog-variants" data-scroll-region aria-label="Tested report markers" id="dialog-variants"></div>
+        <div class="report-reading">
+          <div class="report-findings">
+            <p id="dialog-description"></p>
+            <dl class="dialog-facts" id="dialog-facts"></dl>
+            <div class="dialog-variants" data-scroll-region aria-label="Tested report markers" id="dialog-variants"></div>
+          </div>
+          <details class="dialog-notes" id="dialog-notes"></details>
+        </div>
         <button type="submit" form="report-dismiss" class="text-button" id="dialog-done">Done</button>
       </div>
     </dialog>

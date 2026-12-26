@@ -989,14 +989,21 @@ td {
   font-size: 18px;
 }
 
-#dialog-description {
-  margin-bottom: 16px;
+#report-dialog { container-type: inline-size; }
+#report-dialog:has(.dialog-notes[open]:not([hidden])) { --dialog-width: 70rem; }
+.report-findings { min-width: 0; }
+
+#dialog-description,
+.dialog-notes li {
+  margin: 0;
   color: var(--muted-strong);
-  font-size: var(--text-ui, .875rem);
-  line-height: 1.55;
+  font: 1rem/1.55 var(--reading, var(--serif));
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .dialog-notes {
+  margin-top: 1rem;
   padding: 10px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -1010,15 +1017,36 @@ td {
 }
 
 .dialog-notes ul {
-  margin: 10px 0 2px;
-  padding-left: 18px;
+  margin: .75rem 0 0;
+  padding-left: 1rem;
+}
+.dialog-notes li { font-size: .9375rem; line-height: 1.45; }
+.dialog-notes li::marker { color: var(--muted); }
+.dialog-notes li + li { margin-top: .4rem; }
+
+@container (min-width: 60rem) {
+  .report-reading:has(.dialog-notes[open]:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: 1.75rem;
+  }
+  .dialog-notes[open] {
+    border-block: 0;
+    border-left: 1px solid var(--line);
+    margin-top: 0;
+    padding: 0 0 0 1.75rem;
+  }
+  .dialog-notes summary { font: 700 1.05rem/1.4 var(--display); }
 }
 
 .dialog-facts {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 4px 12px;
-  margin: 14px 0;
+  margin: 1rem 0;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
   font-size: var(--text-ui, .875rem);
 }
 
@@ -1031,8 +1059,17 @@ td {
 }
 
 .dialog-variants {
-  max-height: min(45vh, 300px);
+  max-height: min(52vh, 25rem);
   overflow: auto;
+}
+.dialog-variants:not(:empty) { border-bottom: 1px solid var(--line); }
+.dialog-variants .marker-table th { width: auto; }
+.dialog-variants .marker-table td { overflow-wrap: normal; }
+.dialog-variants .marker-table td:first-child { overflow-wrap: break-word; }
+#dialog-done { margin-top: .75rem; }
+.dialog-variants td:is(:nth-child(3), :nth-child(4)) {
+  font: var(--text-meta)/1.5 var(--mono);
+  white-space: nowrap;
 }
 
 .variant-detected {
