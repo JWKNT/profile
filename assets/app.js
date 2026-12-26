@@ -324,6 +324,9 @@
   const neanderthalDetails = el("details", "neanderthal-detail");
   neanderthalDetails.append(el("summary", "", `Explore all Neanderthal data · ${lineage.neanderthal.locations.length} detected positions · ${lineage.neanderthal.traitMarkers.length} trait markers`));
 
+  const comparison = el("div", "marker-comparison");
+  const mapPanel = el("div", "position-panel");
+  mapPanel.append(el("h3", "marker-heading", "Detected positions by chromosome"));
   const neanderthalMap = el("div", "neanderthal-map");
   const chromosomeOrder = [...new Set(lineage.neanderthal.locations.map((location) => location.chromosome))];
   chromosomeOrder.forEach((chromosome) => {
@@ -343,10 +346,11 @@
       });
       tracks.append(track);
     });
-    row.append(tracks);
+    const count = lineage.neanderthal.locations.filter((location) => location.chromosome === chromosome).length;
+    row.append(tracks, el("span", "position-total", count.toString()));
     neanderthalMap.append(row);
   });
-  neanderthalDetails.append(neanderthalMap);
+  mapPanel.append(neanderthalMap);
 
   const traitHeading = el("h3", "marker-heading", "Tested Neanderthal trait markers");
   const markerTable = el("table", "ui-table marker-table");
@@ -357,6 +361,7 @@
   const markerBody = el("tbody");
   lineage.neanderthal.traitMarkers.forEach((marker) => {
     const row = el("tr");
+    if (marker.detected) row.className = "marker-detected";
     appendTextCell(row, marker.marker);
     appendTextCell(row, marker.trait);
     appendTextCell(row, marker.genotype);
@@ -370,7 +375,10 @@
   markerScroll.tabIndex = 0;
   markerScroll.setAttribute("aria-label", "All tested Neanderthal trait markers");
   markerScroll.append(markerTable);
-  neanderthalDetails.append(traitHeading, markerScroll);
+  const tablePanel = el("div", "marker-panel");
+  tablePanel.append(traitHeading, markerScroll);
+  comparison.append(mapPanel, tablePanel);
+  neanderthalDetails.append(comparison);
   lineageSection.append(neanderthalDetails);
 
   const reportCategoryOrder = ["Health Predisposition", "Carrier Status", "Wellness", "Traits"];

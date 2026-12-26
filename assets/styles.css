@@ -597,6 +597,7 @@ main .legend-button[aria-pressed="true"] {
 }
 
 .neanderthal-detail {
+  container-type: inline-size;
   margin-top: 22px;
   border-top: 0;
 }
@@ -633,13 +634,43 @@ main .legend-button[aria-pressed="true"] {
   content: "";
 }
 
-.neanderthal-map {
-  margin: 18px 0 25px;
+.marker-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+@container (min-width: 65rem) {
+  .marker-comparison {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 2rem;
+  }
+  .marker-panel .marker-scroll { max-height: 31.5rem; }
+}
+
+.position-total {
+  color: var(--muted-strong);
+  font: var(--text-ui)/1 var(--mono);
+  text-align: right;
+}
+.marker-panel .marker-table {
+  min-width: 40rem;
+  table-layout: fixed;
+}
+.marker-table th:first-child { width: 16%; }
+.marker-table th:nth-child(2) { width: 18%; }
+.marker-table th:nth-child(3) { width: 15%; }
+.marker-table th:nth-child(4) { width: 18%; }
+.marker-table :is(th, td) { overflow-wrap: anywhere; }
+.marker-table .marker-detected td:nth-child(4) {
+  color: var(--blue-dark);
+  font-weight: 700;
+  background: var(--surface-blue);
 }
 
 .neanderthal-row {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
+  grid-template-columns: 26px minmax(0, 1fr) 2ch;
   gap: 10px;
   align-items: center;
   margin-bottom: 6px;
