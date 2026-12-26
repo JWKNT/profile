@@ -22,9 +22,9 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-segments">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-categories">
     <script src="data/profile-data.js" defer></script>
-    <script src="assets/app.js?v=20261225-segments" defer></script>
+    <script src="assets/app.js?v=20261225-categories" defer></script>
   </head>
   <body data-site-tone="plum">
     <a class="skip-link" href="#profile">Skip to profile</a>
@@ -146,18 +146,20 @@
           </div>
           <p id="report-status" class="result-status" role="status" aria-live="polite"></p>
         </div>
-        <div class="report-controls" aria-label="Report filters">
-          <label class="search-control" for="report-search">
-            <span class="sr-only">Search</span>
-            <input id="report-search" type="search" autocomplete="off" placeholder="Report or result…">
-          </label>
-          <div class="report-category-tabs" id="report-category-tabs" role="group" aria-label="Report category"></div>
-          <button type="button" class="text-button" id="reset-reports">Reset</button>
-        </div>
-        <div class="report-groups" id="report-groups" aria-label="Searchable genetic reports"></div>
-        <div class="empty-state" id="report-empty" hidden>
-          <h3>No matching reports</h3>
-          <p>Try a broader search or another category.</p>
+        <div class="report-browser">
+          <div class="report-controls" aria-label="Report filters">
+            <label class="search-control" for="report-search">
+              <span class="sr-only">Search</span>
+              <input id="report-search" type="search" autocomplete="off" placeholder="Report or result…">
+            </label>
+            <div class="report-category-tabs" id="report-category-tabs" role="group" aria-label="Report category"></div>
+            <button type="button" class="text-button" id="reset-reports">Reset</button>
+          </div>
+          <div class="report-groups" id="report-groups" aria-label="Searchable genetic reports"></div>
+          <div class="empty-state" id="report-empty" hidden>
+            <h3>No matching reports</h3>
+            <p>Try a broader search or another category.</p>
+          </div>
         </div>
       </section>
     </main>

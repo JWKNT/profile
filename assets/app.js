@@ -148,7 +148,7 @@
   });
 
   const timelineKey = $("#timeline-key");
-  timelineKey.append(el("span", "", "Population"));
+  timelineKey.append(el("span", "", "Population"), el("span", "", "Estimated years"));
   ancestry.timelineScale.slice(1).forEach((point) => {
     const key = el("span", "timeline-key-point");
     key.append(el("small", "", `Gen. ${point.generation}`), el("strong", "", String(point.year)));
@@ -160,7 +160,7 @@
     const row = el("div", "timeline-row");
     const label = el("div", "timeline-label");
     label.append(el("span", "", entry.name), el("small", "", `Gen. ${entry.generationRange} · ${entry.estimatedYears.replace(" and ", "–")}`));
-    row.append(label);
+    row.append(label, el("span", "timeline-years", entry.estimatedYears.replace(" and ", "–")));
     const track = el("div", "timeline-track");
     const range = el("span", "timeline-range");
     const start = Number(entry.startClass.replace("start-", ""));
@@ -169,10 +169,8 @@
     range.style.setProperty("--width", width);
     const color = ancestryColor(entry.name);
     range.style.setProperty("--range", color);
-    range.style.setProperty("--range-ink", contrastingInk(color));
     range.title = entry.description;
     range.setAttribute("aria-label", `${entry.name}: generations ${entry.generationRange}, between ${entry.estimatedYears}`);
-    range.append(el("span", "timeline-range-label", entry.estimatedYears.replace(" and ", "–")));
     track.append(range);
     row.append(track);
     timeline.append(row);
@@ -401,7 +399,8 @@
   ["all", ...reportCategoryOrder].forEach((name) => {
     const count = name === "all" ? reports.length : reports.filter((report) => report.category === name).length;
     const label = name === "all" ? "All" : reportCategoryLabels[name];
-    const button = el("button", "report-category-tab", `${label} ${count}`);
+    const button = el("button", "report-category-tab");
+    button.append(el("span", "", label), " ", el("span", "category-count", String(count)));
     button.type = "button";
     button.dataset.category = name;
     button.setAttribute("aria-pressed", String(name === activeReportCategory));
@@ -500,7 +499,7 @@
         const button = el("button", "report-entry");
         button.type = "button";
         button.setAttribute("aria-label", `Open ${report.title}: ${displayResult(report)}`);
-        const markerCount = el("span", "report-markers", report.variants.length ? `${report.variants.length.toLocaleString()} markers` : "—");
+        const markerCount = el("span", "report-markers", report.variants.length ? `${report.variants.length.toLocaleString()} ${report.variants.length === 1 ? "marker" : "markers"}` : "—");
         if (!report.variants.length) markerCount.setAttribute("aria-label", "No marker table");
         button.append(el("strong", "report-name", report.title), el("span", "report-result", displayResult(report)), markerCount);
         button.addEventListener("click", () => openReport(report));
