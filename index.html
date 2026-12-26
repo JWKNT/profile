@@ -22,9 +22,9 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261129-plain">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-populations">
     <script src="data/profile-data.js" defer></script>
-    <script src="assets/app.js?v=20260905-tables" defer></script>
+    <script src="assets/app.js?v=20261225-populations" defer></script>
   </head>
   <body data-site-tone="plum">
     <a class="skip-link" href="#profile">Skip to profile</a>
@@ -63,13 +63,19 @@
         </div>
         <div class="composition-bar" id="composition-bar" aria-hidden="true"></div>
         <div class="ancestry-layout">
-          <ol class="composition-list" id="composition-list"></ol>
+          <div class="population-breakdown">
+            <div class="subsection-heading">
+              <h3 id="composition-heading">Population</h3>
+              <span class="estimate-label">Estimate</span>
+            </div>
+            <ol class="composition-list" id="composition-list" aria-labelledby="composition-heading"></ol>
+          </div>
           <div class="regional-notes">
             <div class="subsection-heading">
               <div>
                 <h3>Regional signals</h3>
               </div>
-              <button type="button" class="text-button" id="regional-toggle" aria-expanded="false"></button>
+              <button type="button" class="text-button" id="regional-toggle" aria-controls="regional-signals" aria-expanded="false"></button>
             </div>
             <div id="regional-signals" class="regional-signal-list"></div>
           </div>

@@ -74,6 +74,7 @@
 
   function renderComposition() {
     const rows = ancestry[ancestryDepth.value];
+    compositionList.dataset.depth = ancestryDepth.value;
     compositionBar.replaceChildren();
     compositionList.replaceChildren();
     rows.forEach((row) => {
@@ -81,6 +82,8 @@
       const segment = el("span");
       segment.style.width = `${row.percent}%`;
       segment.style.background = color;
+      segment.style.color = contrastingInk(color);
+      segment.append(el("span", "bar-label", formatPercent(row.percent)));
       segment.title = `${row.name}: ${formatPercent(row.percent)}`;
       compositionBar.append(segment);
 
@@ -90,6 +93,15 @@
       const name = el("span", "composition-name", row.name);
       if (row.group && row.group !== row.name) name.append(el("small", "", row.group));
       item.append(swatch, name, el("strong", "composition-value", formatPercent(row.percent)));
+      // Keep the legend and the matching segment easy to locate in the detailed view.
+      for (const target of [segment, item]) {
+        const highlight = on => {
+          segment.classList.toggle("is-linked", on);
+          item.classList.toggle("is-linked", on);
+        };
+        target.addEventListener("pointerenter", () => highlight(true));
+        target.addEventListener("pointerleave", () => highlight(false));
+      }
       compositionList.append(item);
     });
   }
@@ -99,7 +111,6 @@
 
   const signalList = $("#regional-signals");
   ancestry.regionalSignals.forEach((signal, index) => {
-    const row = ancestry.detailed.find((item) => item.name === signal.name);
     const item = el("div", "regional-signal");
     item.dataset.overflowSignal = String(index >= 6);
     item.hidden = index >= 6;
