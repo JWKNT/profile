@@ -22,9 +22,9 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-populations">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-segments">
     <script src="data/profile-data.js" defer></script>
-    <script src="assets/app.js?v=20261225-populations" defer></script>
+    <script src="assets/app.js?v=20261225-segments" defer></script>
   </head>
   <body data-site-tone="plum">
     <a class="skip-link" href="#profile">Skip to profile</a>
@@ -81,7 +81,7 @@
           </div>
         </div>
         <details class="version-history">
-          <summary>Compare v7.0 / v6.0</summary>
+          <summary>Compare estimates from v7.0 and v6.0</summary>
           <div class="report-table-scroll version-table-scroll" data-scroll-region tabindex="0" aria-label="Ancestry version comparison">
             <table class="ui-table">
               <thead><tr><th>Population</th><th>v7.0</th><th>v6.0</th><th>Change</th><th>Note</th></tr></thead>
@@ -118,11 +118,13 @@
             </div>
           </div>
         </div>
-        <details class="painting-key" id="painting-key" open>
-          <summary id="painting-key-summary">Color key</summary>
-          <div class="painting-legend" id="painting-legend" aria-label="Chromosome painting color key"></div>
-        </details>
-        <div class="chromosome-plot" id="chromosome-plot" aria-label="Chromosome ancestry segments"></div>
+        <div class="painting-layout">
+          <details class="painting-key" id="painting-key" open>
+            <summary id="painting-key-summary">Color key</summary>
+            <div class="painting-legend" id="painting-legend" aria-label="Chromosome painting color key"></div>
+          </details>
+          <div class="chromosome-plot" id="chromosome-plot" aria-label="Chromosome ancestry segments"></div>
+        </div>
         <p class="plot-status" id="plot-status" role="status" aria-live="polite"></p>
       </section>
 
@@ -164,9 +166,11 @@
     <dialog class="ui-dialog" data-dialog id="report-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-result dialog-description">
       <form method="dialog" id="report-dismiss" class="ui-dialog-dismiss"><button id="dialog-close" aria-label="Close report details">×</button></form>
       <div class="dialog-shell ui-dialog-body">
-        <p class="dialog-kicker" id="dialog-category"></p>
         <h2 id="dialog-title"></h2>
-        <p class="dialog-result" id="dialog-result"></p>
+        <div class="dialog-summary">
+          <p class="dialog-result" id="dialog-result"></p>
+          <span id="dialog-category"></span>
+        </div>
         <p id="dialog-description"></p>
         <details class="dialog-notes" id="dialog-notes"></details>
         <dl class="dialog-facts" id="dialog-facts"></dl>
