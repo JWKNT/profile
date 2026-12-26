@@ -137,12 +137,23 @@
   });
 
   const versionBody = $("#version-table-body");
+  // Keep absent estimates distinct from an estimate of 0.0%.
+  const share = (value) => /^\d+(?:\.\d+)?%$/.test(value) ? parseFloat(value) : NaN;
   ancestry.versionHistory.comparison.forEach((change) => {
     const row = el("tr");
     appendTextCell(row, change.population);
-    appendTextCell(row, change.current);
-    appendTextCell(row, change.previous);
-    appendTextCell(row, change.change);
+    const current = share(change.current);
+    const previous = share(change.previous);
+    for (const value of [change.current, change.previous]) {
+      const cell = appendTextCell(row, value, "version-share");
+      if (Number.isFinite(share(value))) cell.style.setProperty("--share", value);
+    }
+    const delta = appendTextCell(row, change.change, "version-difference");
+    if (current > previous || current < previous) {
+      const arrow = el("span", "", current > previous ? "↑" : "↓");
+      arrow.setAttribute("aria-hidden", "true");
+      delta.prepend(arrow);
+    }
     appendTextCell(row, change.note);
     versionBody.append(row);
   });
